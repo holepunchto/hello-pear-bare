@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Runs on Bare, not Node.js, use `bare-*` modules (except in `scripts/make.js`).
+Runs on Bare, not Node.js: use `bare-*` modules (except in `scripts/make.js`).
 
 See [README.md](README.md) for the architecture and deployment instructions.
 
@@ -17,7 +17,7 @@ See [README.md](README.md) for the architecture and deployment instructions.
 - Worker (`workers/main.js`): a thread, not a process. Add P2P code here, use its `store` and `swarm`
 - Flags: declare in `bin.mjs`, unknown flags crash the app
 - `require()`: fixed paths only, dynamic paths fail in builds
-- Replication: off when updates are off. Move `store.replicate()` out of the `updates` check and join your own topic
+- Replication: off when updates are off, like in `npm start`. To always replicate, move `store.replicate()` out of the `updates` check and join your own topic
 
 ## Updates
 
