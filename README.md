@@ -21,6 +21,7 @@ This boilerplate uses the companion [`hello-pear-worker`][hello-pear-worker] as 
   - [Create an upgrade link](#create-an-upgrade-link)
   - [Start](#start)
 - [Builds and signing](#builds-and-signing)
+  - [Shared builds](#shared-builds)
   - [Signing Standalones](#signing-standalones)
 - [Architecture](#architecture)
   - [Updates](#updates)
@@ -84,6 +85,18 @@ npm start -- --updates
 
 ## Builds and signing
 
+To build locally, [set the upgrade link](#create-an-upgrade-link) and run the following command.
+
+```sh
+npm run make
+```
+
+The standalone is written to `out/make/` for the current platform. Set `HOST` to target a different platform, for example `HOST=linux-arm64 npm run make`.
+
+The same command works with [`make-pear-app@v1`][make-pear-app]. For an unsigned build, set `signed: false` and set `standalone` to the executable filename, including `.exe` on Windows.
+
+### Shared builds
+
 1. Fork [`hello-pear-ci-build`](https://github.com/holepunchto/hello-pear-ci-build) and enable GitHub Actions in your fork.
 2. In your fork, open **Actions → Build Bare → Run workflow**.
 3. Set `repository` to your app’s `owner/repo` (for example, `holepunchto/hello-pear-bare`) and `ref` to the branch, tag or commit to build. If `package.json` still has the placeholder, enter the public link from `pear touch` in `upgrade-key`.
@@ -92,7 +105,7 @@ These builds need no signing secrets. Download unsigned binaries or the combined
 
 ### Signing Standalones
 
-Run `npm run make` locally to build a standalone in `out/make`. To sign it, set the appropriate environment variables before building.
+To sign locally, set the appropriate environment variables before running `npm run make`.
 
 - On macOS, set `MAC_CODESIGN_IDENTITY` to sign with the hardened runtime. Set `KEYCHAIN_PROFILE` as well to submit the signed executable to Apple's notary service.
 - On Windows, set `WINDOWS_CERT_SHA1` to sign with the matching certificate from the current user's certificate store.
@@ -186,12 +199,6 @@ npx pear-install pear://<key>
 - `npm run make:win32-arm64` - build standalone to `out/win32-arm64`
 - `npm run make:win32-x64` - build standalone to `out/win32-x64`
 
-Set `HOST` to override the target used by `npm run make`, for example:
-
-```sh
-HOST=linux-arm64 npm run make
-```
-
 ## Project Structure
 
 - `bin.mjs` - CLI entrypoint and runtime wiring
@@ -218,3 +225,4 @@ HOST=linux-arm64 npm run make
 [Bare]: https://github.com/holepunchto/bare
 [nodejs]: https://nodejs.org
 [bare-build]: https://github.com/holepunchto/bare-build
+[make-pear-app]: https://github.com/holepunchto/actions/tree/v1/make-pear-app
