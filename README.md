@@ -20,13 +20,14 @@ This boilerplate uses the companion [`hello-pear-worker`][hello-pear-worker] as 
   - [Install Dependencies](#install-dependencies)
   - [Create an upgrade link](#create-an-upgrade-link)
   - [Start](#start)
+- [Builds and signing](#builds-and-signing)
+  - [Signing Standalones](#signing-standalones)
 - [Architecture](#architecture)
   - [Updates](#updates)
   - [Workers](#workers)
 - [Peer-to-Peer Deployments](#peer-to-peer-deployments)
 - [Installing Distributables](#installing-distributables)
 - [Scripts](#scripts)
-  - [Signing Standalones](#signing-standalones)
 - [Project Structure](#project-structure)
 - [Troubleshooting](#troubleshooting)
 
@@ -80,6 +81,23 @@ Enable updates for local flow testing:
 ```sh
 npm start -- --updates
 ```
+
+## Builds and signing
+
+1. Fork [`hello-pear-ci-build`](https://github.com/holepunchto/hello-pear-ci-build) and enable GitHub Actions in your fork.
+2. In your fork, open **Actions → Build Bare → Run workflow**.
+3. Set `repository` to your app’s `owner/repo` (for example, `holepunchto/hello-pear-bare`) and `ref` to the branch, tag or commit to build. If `package.json` still has the placeholder, enter the public link from `pear touch` in `upgrade-key`.
+
+These builds need no signing secrets. Download unsigned binaries or the combined `<repo>-by-arch` deployment archive from **Artifacts**.
+
+### Signing Standalones
+
+Run `npm run make` locally to build a standalone in `out/make`. To sign it, set the appropriate environment variables before building.
+
+- On macOS, set `MAC_CODESIGN_IDENTITY` to sign with the hardened runtime. Set `KEYCHAIN_PROFILE` as well to submit the signed executable to Apple's notary service.
+- On Windows, set `WINDOWS_CERT_SHA1` to sign with the matching certificate from the current user's certificate store.
+
+The platform-specific `make:<platform>-<arch>` scripts build unsigned standalones.
 
 ## Architecture
 
@@ -174,15 +192,6 @@ Set `HOST` to override the target used by `npm run make`, for example:
 HOST=linux-arm64 npm run make
 ```
 
-### Signing Standalones
-
-`npm run make` supports the signing credentials provided by the [`make-pear-app` GitHub Action][make-pear-app]:
-
-- On macOS, set `MAC_CODESIGN_IDENTITY` to sign with the hardened runtime. Set `KEYCHAIN_PROFILE` as well to submit the signed executable to Apple's notary service.
-- On Windows, set `WINDOWS_CERT_SHA1` to sign with the matching certificate from the current user's certificate store.
-
-The platform-specific `make:<platform>-<arch>` scripts build unsigned standalones.
-
 ## Project Structure
 
 - `bin.mjs` - CLI entrypoint and runtime wiring
@@ -209,4 +218,3 @@ The platform-specific `make:<platform>-<arch>` scripts build unsigned standalone
 [Bare]: https://github.com/holepunchto/bare
 [nodejs]: https://nodejs.org
 [bare-build]: https://github.com/holepunchto/bare-build
-[make-pear-app]: https://github.com/holepunchto/actions/tree/main/make-pear-app
