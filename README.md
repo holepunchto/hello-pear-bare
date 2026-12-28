@@ -93,7 +93,7 @@ npm run make
 
 The standalone is written to `out/make/` for the current platform. Set `HOST` to target a different platform, for example `HOST=linux-arm64 npm run make`.
 
-The same command works with [`make-pear-app@v1`][make-pear-app]. For an unsigned build, set `signed: false` and set `standalone` to the executable filename, including `.exe` on Windows.
+The [`make-pear-app@v1` action][make-pear-app] runs the same command. Set `standalone` to the executable filename, including `.exe` on Windows. Use a separate job for signing.
 
 ### Shared builds
 
